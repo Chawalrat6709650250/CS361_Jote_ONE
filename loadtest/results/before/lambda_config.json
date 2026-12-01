@@ -1,0 +1,5 @@
+{
+    "Memory": 512,
+    "Timeout": 30,
+    "Runtime": "nodejs22.x"
+}
