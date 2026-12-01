@@ -1,3 +1,5 @@
 infra/.aws-sam/
 config.env
 outputs.env
+
+__pycache__/
