@@ -1,5 +1,6 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, GetCommand, ScanCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
+import { gzipSync } from "node:zlib";
 
 // ชื่อตาราง (ตั้งจาก template.yaml — ค่า default ใช้กับระบบที่สร้างด้วยสคริปต์เดิม)
 const T_CURRICULUM = process.env.CURRICULUM_TABLE || "CurriculumData";
@@ -11,7 +12,10 @@ const T_STUDY_PLANS = process.env.STUDY_PLANS_TABLE || "StudyPlansData";
 const client = new DynamoDBClient({});
 const docClient = DynamoDBDocumentClient.from(client);
 
-export const handler = async (event) => {
+// V6: ทุก response ผ่าน maybeGzip — บีบอัดเมื่อ client ส่ง accept-encoding: gzip และ body > 1 KB
+export const handler = async (event) => maybeGzip(event, await route(event));
+
+const route = async (event) => {
     try {
         const method = event.requestContext?.http?.method || event.httpMethod || "GET";
         const path = event.rawPath || event.path || "";
@@ -36,17 +40,27 @@ export const handler = async (event) => {
         }
 
         // 2. List Courses
+        //    ?resource=courses                  → ข้อมูลเต็ม (ค่า default เดิม — study-plan.js ใช้อยู่)
+        //    ?resource=courses&fields=summary   → เฉพาะฟิลด์ที่หน้าค้นหารายวิชา (course-search.js) ใช้
         if (resource === "courses") {
-            let courses = await listCoursesWithAdmin();
+            if (queryParams.fields && queryParams.fields !== "summary") {
+                return errorResponse("Invalid parameter: fields (supported: summary)", 400);
+            }
+            let courses = await getCoursesCached();
 
             if (curriculumId) {
                 courses = courses.filter(c => c.curriculum_id === curriculumId);
             }
+            if (queryParams.fields === "summary") courses = courses.map(courseSummary);
 
-            return successResponse({
+            const res = successResponse({
                 courses: courses,
                 total: courses.length
             }, "courses");
+            // รายการวิชาเปลี่ยนไม่บ่อย ให้ browser/proxy เก็บไว้ 5 นาที
+            // (รวมกับ cache ใน Lambda 60 วินาที การแก้ของแอดมินอาจเห็นช้าสุด ~6 นาทีในเครื่องที่เคยโหลดแล้ว)
+            res.headers = { ...res.headers, "cache-control": "public, max-age=300" };
+            return res;
         }
 
         // 3. Get Course Detail & Mappings
@@ -548,6 +562,32 @@ const errorResponse = (message, statusCode = 400) => {
     };
 };
 
+// ===== V6: gzip response (HTTP API payload 2.0 — ชื่อ header เป็นตัวเล็ก) =====
+const GZIP_MIN_BYTES = 1024;   // body เล็กกว่านี้บีบแล้วไม่คุ้ม (header gzip + CPU)
+
+const acceptsGzip = (event) => {
+    const h = event?.headers || {};
+    const v = h["accept-encoding"] ?? Object.entries(h).find(([k]) => k.toLowerCase() === "accept-encoding")?.[1] ?? "";
+    return String(v).split(",").some((part) => {
+        const [enc, ...params] = part.trim().toLowerCase().split(";").map((s) => s.trim());
+        if (enc !== "gzip" && enc !== "*") return false;
+        const q = params.find((p) => p.startsWith("q="));
+        return !q || parseFloat(q.slice(2)) > 0;       // "gzip;q=0" = ไม่รับ gzip
+    });
+};
+
+const maybeGzip = (event, res) => {
+    if (!res || typeof res.body !== "string" || res.isBase64Encoded || !acceptsGzip(event)) return res;
+    const raw = Buffer.from(res.body, "utf8");
+    if (raw.length <= GZIP_MIN_BYTES) return res;
+    return {
+        ...res,
+        headers: { ...res.headers, "content-encoding": "gzip", "vary": "accept-encoding" },
+        body: gzipSync(raw).toString("base64"),
+        isBase64Encoded: true,
+    };
+};
+
 
 // ===== V4: ทับข้อมูลทางการด้วยค่าที่ Admin แก้ (ตาราง Courses) — ไม่เขียนกลับตารางทางการ =====
 const spaced = (c) => String(c || "").replace(/\s+/g, "").toUpperCase().replace(/^([A-Z]+)(\d+)$/, "$1 $2");
@@ -727,4 +767,47 @@ async function listCoursesWithAdmin() {
         merged.push(adminCourseEntry(c));              // วิชาที่ admin เพิ่มใหม่
     }
     return merged;
+}
+
+// ===== V6: cache ผลของ listCoursesWithAdmin ในหน่วยความจำ Lambda 60 วินาที =====
+// ทำไม: เดิมทุก request ต้อง scan CurriculumData + Courses ทั้งตาราง แม้ข้อมูลแทบไม่เปลี่ยน
+// Trade-off: แอดมินแก้วิชาผ่าน CurriculumAdminApi (คนละ Lambda) จึงสั่งล้าง cache นี้ไม่ได้
+//   → ผู้ใช้จะเห็นการแก้ช้าสุด 60 วินาที (ต่อ instance; แต่ละ instance มี cache ของตัวเอง) ซึ่งยอมรับได้
+//   ถ้า scan พลาด จะไม่เก็บผลลัพธ์ และ request ถัดไปลองใหม่
+//   ห้ามแก้ไข array/object ที่ได้จาก cache โดยตรง (ใช้ filter/map สร้างใหม่เสมอ) เพราะ request ถัดไปใช้ร่วมกัน
+const COURSES_CACHE_MS = 60_000;
+let coursesCache = null;   // { at, promise }
+function getCoursesCached() {
+    if (coursesCache && Date.now() - coursesCache.at < COURSES_CACHE_MS) return coursesCache.promise;
+    const entry = { at: Date.now(), promise: listCoursesWithAdmin() };
+    entry.promise.catch(() => { if (coursesCache === entry) coursesCache = null; });
+    coursesCache = entry;
+    return entry.promise;
+}
+
+// เฉพาะฟิลด์ที่ src/js/course-search.js (mergeCourse + ตัวกรอง active/status) อ่านจริง
+const pickCurriculum = (cu) => cu && ({
+    curriculum_id: cu.curriculum_id, pathway_id: cu.pathway_id,
+    requirement_type: cu.requirement_type, course_group: cu.course_group,
+});
+function courseSummary(c) {
+    const cl = c.classification;
+    const sub = cl?.subcategories?.[0];
+    return {
+        course_code: c.course_code,
+        course_code_th: c.course_code_th,
+        title_th: c.title_th,
+        title_en: c.title_en,
+        credits_total: c.credits_total,
+        active: c.active,
+        status: c.status,
+        curriculum: Array.isArray(c.curriculum) ? c.curriculum.map(pickCurriculum) : pickCurriculum(c.curriculum),
+        ...(cl ? {
+            classification: {
+                course_type: cl.course_type ? { label_th: cl.course_type.label_th } : null,
+                subcategories: sub ? [{ code: sub.code, label_th: sub.label_th }] : [],
+                subcategory_codes: (cl.subcategory_codes || []).slice(0, 1),
+            },
+        } : {}),
+    };
 }

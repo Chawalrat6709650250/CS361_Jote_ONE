@@ -146,7 +146,7 @@ async function load() {
   $("err").hidden = true;
   $("results").innerHTML = '<div class="cs-sk"></div><div class="cs-sk"></div><div class="cs-sk"></div>';
   try {
-    const j = await callApi({ resource: "courses" }); 
+    const j = await callApi({ resource: "courses", fields: "summary" }); // V6: ขอเฉพาะฟิลด์ที่หน้านี้ใช้
     const list = Array.isArray(j.data) ? j.data : ((j.data && j.data.courses) || []);
     
     dbg("courses[0]", list[0]);
