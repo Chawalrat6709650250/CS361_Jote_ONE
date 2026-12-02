@@ -1,0 +1,7 @@
+resources: 62
+resource=courses&fields=summary -> HTTP 200
+resource=graduation_requirements&curriculum_id=BSC-CS-2566&pathway_id=BSC-CS-2566-ACS -> HTTP 200
+resource=faq -> HTTP 200
+/grad/me (ไม่มี token) -> HTTP 401  (ควรเป็น 401)
+cstu-v5: 62
+cstu-v5-dev: 62
