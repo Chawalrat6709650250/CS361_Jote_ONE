@@ -1,0 +1,25 @@
+== ราคา AWS (ap-southeast-2, จาก Price List API) ==
+apigw       0.0000012900 USD / Requests   [APS2-ApiGatewayHttpRequest] $1.29/million requests - API Gateway HTTP API (first 300 million)
+lambda_req  0.0000002000 USD / Request    [APS2-Request] AWS Lambda - Total Requests - Asia Pacific (Sydney)
+lambda_gbs  0.0000166667 USD / Lambda-GB-Second [APS2-Lambda-GB-Second] AWS Lambda - Total Compute - Asia Pacific (Sydney)-Tier-1
+ddb_read    0.0000001425 USD / ReadRequestUnits [APS2-ReadRequestUnits] $0.1425 per million read request units (Asia Pacific (Sydney))
+transfer    0.1140000000 USD / GB         [APS2-DataTransfer-Out-Bytes] $0.114 per GB - first 10 TB / month data transfer out beyond the global free tier
+
+== metric จาก CloudWatch (Lambda cstu-v5-GetCurriculumApi, memory 0.50 GB) ==
+before: Lambda invocations 6,115 | avg duration 29.3 ms | read units (CurriculumData+Courses) 77,330 = 25.1 ต่อการค้นหา
+after : Lambda invocations 5,751 | avg duration 6.8 ms | read units (CurriculumData+Courses) 730 = 0.3 ต่อการค้นหา
+
+== ค่าใช้จ่ายต่อ 1,000,000 ครั้งของ 'ค้นหารายวิชา' (USD) ==
+รายการ                        Before       After        ต่าง
+API Gateway (HTTP API)          1.29        1.29       +0.00
+Lambda requests                 0.20        0.20       +0.00
+Lambda compute                  0.24        0.06       -0.19
+DynamoDB reads                  3.57        0.04       -3.54
+Data transfer out              14.57        0.94      -13.63
+รวม                            19.87        2.52      -17.35  (-87.3%)
+
+หมายเหตุ:
+- ราคาเป็น on-demand tier แรก ยังไม่หัก free tier / เครดิต $100 ของบัญชี Free Plan
+- avg duration เป็นค่าเฉลี่ยทั้ง function (รวม resource อื่นที่ยิงในรอบเดียวกัน)
+- read units หารด้วยจำนวนค้นหาจาก Locust; Before scan ทุกครั้ง, After มี cache 60 วิ
+- API Gateway HTTP API คิดทีละ 512 KB ต่อ request: ทั้ง 134 KB และ 8.6 KB นับเป็น 1 request เท่ากัน
