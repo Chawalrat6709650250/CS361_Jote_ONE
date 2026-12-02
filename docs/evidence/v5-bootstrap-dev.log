@@ -1,0 +1,161 @@
+
+========== FAQ + เงื่อนไขการสำเร็จการศึกษา ==========
+เขียนลง cstu-v5-dev-FAQ แล้ว 14 รายการ
+เขียนลง cstu-v5-dev-GraduationRequirementsData แล้ว 2 รายการ
+
+========== บัญชี mock ==========
+ข้าม (ไม่ได้ตั้ง MOCK_PASSWORD)
+
+========== ดึงหลักสูตรจาก Apps Script (หลายนาที) ==========
+None
+{"statusCode":200,"body":"{\"success\":true,\"message\":\"All curricula (CS & CNC) synced successfully!\"}"}
+
+========== ดึงนักศึกษา + ผลการเรียนจากทะเบียนจำลอง ==========
+None
+{"status":"success","rows":218,"students":5,"message_th":"นำเข้า 218 รายการ (5 คน)"}
+
+========== ร่างเงื่อนไขการจบจากแผนการเรียน (ไม่ทับแผนที่มีอยู่แล้ว) ==========
+BSC-CNC-2568-COOP
+  รวม 126 หน่วยกิต | gen_ed=24, major_required=96, free_elective=6
+  วิชาบังคับ 34 | โครงงาน/สหกิจ ['CNC301', 'CNC304', 'CNC404']
+BSC-CNC-2568-PROJECT
+  รวม 126 หน่วยกิต | gen_ed=24, major_required=96, free_elective=6
+  วิชาบังคับ 34 | โครงงาน/สหกิจ ['CNC301', 'CNC303', 'CNC403']
+BSC-CNC-2568-PROJECT35
+  รวม 126 หน่วยกิต | gen_ed=24, major_required=96, free_elective=6
+  วิชาบังคับ 34 | โครงงาน/สหกิจ ['CNC301', 'CNC303', 'CNC403']
+BSC-CS-2566-ACS-COOP
+  รวม 138 หน่วยกิต | gen_ed=15, core=6, major_required=96, major_elective=15, free_elective=6
+  วิชาบังคับ 33 | โครงงาน/สหกิจ ['CS301', 'CS304', 'CS363', 'CS404']
+BSC-CS-2566-ACS-PROJECT
+  รวม 135 หน่วยกิต | gen_ed=15, core=6, major_required=96, major_elective=12, free_elective=6
+  วิชาบังคับ 33 | โครงงาน/สหกิจ ['CS301', 'CS303', 'CS363', 'CS403']
+BSC-CS-2566-CIS-COOP
+  รวม 138 หน่วยกิต | gen_ed=15, core=6, major_required=96, major_elective=15, free_elective=6
+  วิชาบังคับ 34 | โครงงาน/สหกิจ ['CS301', 'CS304', 'CS404']
+BSC-CS-2566-CIS-PROJECT
+  รวม 138 หน่วยกิต | gen_ed=15, core=6, major_required=96, major_elective=15, free_elective=6
+  วิชาบังคับ 34 | โครงงาน/สหกิจ ['CS301', 'CS303', 'CS403']
+เขียนลง GraduationRules แล้ว 7 แผน (ข้ามแผนที่มีอยู่แล้ว)
+
+========== ตาราง Courses สำหรับหน้า Admin ==========
+รวม 152 วิชา | {'2568': 65, '2566': 87}
+ข้าม (ไม่มีปี): -
+key ซ้ำ: -
+ไม่มีหมวด 0 : []
+prerequisite ซับซ้อน (แปลงอัตโนมัติไม่ได้) 9 :
+   ('2566', 'CS224', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.222 หรือ เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.233')
+   ('2566', 'CS440', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.345')
+   ('2566', 'CS246', 'เคยศึกษา คพ.240 หรือ ศึกษาพร้อมกับ คพ.240')
+   ('2566', 'CS365', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.232')
+   ('2566', 'CS232', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.222 หรือ เคยศึกษา คพ.233')
+   ('2566', 'CS490', 'เคยศึกษา คพ.299 หรือ ศึกษาพร้อมกับ คพ.299')
+   ('2568', 'CNC231', 'เคยศึกษา คคป.222 หรือ ศึกษาพร้อมกับ คคป.222')
+   ('2566', 'CS341', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.251')
+   ('2566', 'CS346', 'เคยศึกษา หรือ ศึกษาพร้อมกับ คพ.345')
+ตัวอย่าง:
+[
+ {
+  "curriculum_year": "2568",
+  "course_code": "CNC303",
+  "title_en": "Special Projects 1",
+  "title_th": "โครงงานพิเศษ 1",
+  "credits": "2 (0-6-0)",
+  "major": "CNC",
+  "active": true,
+  "prerequisite": {
+   "op": "AND",
+   "items": [
+    {
+     "course": "CNC301",
+     "condition": "min_grade",
+     "grade": "D"
+    },
+    {
+     "course": "CNC235",
+     "condition": "min_grade",
+     "grade": "C"
+    }
+   ],
+   "text": "สอบผ่าน คคป.301 และ สอบผ่าน คคป.235 ได้เกรดไม่ต่ำกว่า C"
+  },
+  "dataset": "REAL",
+  "imported_at": "2026-12-02T14:58:01.304305+00:00",
+  "source_course_id": "BSC-CNC-CNC303-V1",
+  "source_curriculum_course_id": "BSC-CNC-2568-CNC303",
+  "category": "major_required"
+ },
+ {
+  "curriculum_year": "2566",
+  "course_code": "CS303",
+  "title_en": "Special Projects 1",
+  "title_th": "โครงงานพิเศษ 1",
+  "credits": "2 (0-6-0)",
+  "major": "CIS",
+  "active": true,
+  "prerequisite": {
+   "op": "AND",
+   "items": [
+    {
+     "course": "CS301",
+     "condition": "min_grade",
+     "grade": "D"
+    }
+   ],
+   "text": "สอบได้ คพ.301"
+  },
+  "dataset": "REAL",
+  "imported_at": "2026-12-02T14:58:01.304305+00:00",
+  "source_course_id": "BSC-CS-CS303-V1",
+  "source_curriculum_course_id": "BSC-CS-2566-CIS-CS303",
+  "category": "major_required"
+ },
+ {
+  "curriculum_year": "2566",
+  "course_code": "CS361",
+  "title_en": "Cloud-Based Software Architecting",
+  "title_th": "สถาปัตยกรรมซอฟต์แวร์บนคลาวด์",
+  "credits": "3 (3-0-6)",
+  "major": "CIS",
+  "active": true,
+  "prerequisite": {
+   "op": "OR",
+   "items": [
+    {
+     "course": "CS234",
+     "condition": "taken"
+    },
+    {
+     "course": "CS331",
+     "condition": "taken"
+    }
+   ],
+   "text": "เคยศึกษา คพ.234 หรือ เคยศึกษา คพ.331"
+  },
+  "dataset": "REAL",
+  "imported_at": "2026-12-02T14:58:01.304305+00:00",
+  "source_course_id": "BSC-CS-CS361-V1",
+  "source_curriculum_course_id": "BSC-CS-2566-CIS-CS361",
+  "category": "major_required"
+ }
+]
+เขียนลง cstu-v5-dev-Courses แล้ว 152 วิชา
+
+========== จำนวนข้อมูล ==========
+CurriculumData               163
+CourseDetailData             152
+CourseMappingData            163
+CoursePrerequisitesData      152
+StudyPlansData               7
+GraduationRules              7
+GraduationRequirementsData   2
+Courses                      152
+FAQ                          14
+Students                     5
+StudentRecords               218
+RegistrarSync                1
+UserProfiles                 0
+
+real	11m14.463s
+user	0m11.071s
+sys	0m1.630s

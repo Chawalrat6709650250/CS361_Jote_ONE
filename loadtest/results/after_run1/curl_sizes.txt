@@ -1,0 +1,4 @@
+fields=full enc=identity | ขนาด 137195 B | ได้ byte แรก 2.048254s | เสร็จ 4.519548s
+fields=full enc=gzip | ขนาด 12523 B | ได้ byte แรก 0.813788s | เสร็จ 1.636628s
+fields=&fields=summary enc=identity | ขนาด 103306 B | ได้ byte แรก 2.046686s | เสร็จ 2.292939s
+fields=&fields=summary enc=gzip | ขนาด 8826 B | ได้ byte แรก 0.857610s | เสร็จ 1.071982s

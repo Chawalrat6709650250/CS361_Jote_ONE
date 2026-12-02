@@ -1,0 +1,621 @@
+Wed Dec  2 21:44:56 +07 2026
+Starting Build use cache
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/GetCurriculumApi runtime: nodejs22.x architecture: x86_64 functions: GetCurriculumApiFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/GetSystemStatus runtime: nodejs22.x architecture: x86_64 functions: GetSystemStatusFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/EnsureUser runtime: nodejs22.x architecture: x86_64 functions: EnsureUserFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/RegistrarApi runtime: nodejs22.x architecture: x86_64 functions: RegistrarApiFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/CreateAuthChallenge runtime: nodejs22.x architecture: x86_64 functions: CreateAuthChallengeFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/DefineAuthChallenge runtime: nodejs22.x architecture: x86_64 functions: DefineAuthChallengeFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/GraduationApi runtime: nodejs22.x architecture: x86_64 functions: GraduationApiFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/VerifyAuthResponse runtime: nodejs22.x architecture: x86_64 functions: VerifyAuthResponseFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/CurriculumAdminApi runtime: nodejs22.x architecture: x86_64 functions: CurriculumAdminApiFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/ProfileApi runtime: nodejs22.x architecture: x86_64 functions: ProfileApiFunction
+Building codeuri: /mnt/c/Users/Acer/Downloads/CS361/CS361_Jote_ONE/infra/src/SyncCurriculumData runtime: nodejs22.x architecture: x86_64 functions: SyncCurriculumDataFunction
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+package.json file not found. Continuing the build without dependencies.
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+ Running NodejsNpmBuilder:CopySource
+
+Build Succeeded
+
+Built Artifacts  : .aws-sam/build
+Built Template   : .aws-sam/build/template.yaml
+
+Commands you can use next
+=========================
+[*] Validate SAM template: sam validate
+[*] Invoke Function: sam local invoke
+[*] Test Function in the Cloud: sam sync --stack-name {{stack-name}} --watch
+[*] Deploy: sam deploy --guided
+
+real	0m3.377s
+user	0m1.190s
+sys	0m0.672s
+
+	Managed S3 bucket: aws-sam-cli-managed-default-samclisourcebucket-ehoup71z7bk1
+	Auto resolution of buckets can be turned off by setting resolve_s3=False
+	To use a specific S3 bucket, set --s3-bucket=<bucket_name>
+	Above settings can be stored in samconfig.toml
+	Uploading to 430754c7f5a38484e1b9c30b18c4d568  516 / 516  (100.00%)
+	Uploading to f02df9f9a73e326e4eccf7e844bb0dc5  576 / 576  (100.00%)
+
+	File with same data already exists at 831ea792c4034fc4fa00c20c4b717d84, skipping upload
+	Uploading to 2a9bf61d100924a33a82154578e4ace9  11537 / 11537  (100.00%)
+
+	File with same data already exists at 4ba0ac8019c2c8d524cb3a88397b7cf4, skipping upload
+	Uploading to 1b22ee2634453ab25f4fad9d50062d15  7774 / 7774  (100.00%)
+	Uploading to d3d326f68fb6a091bfe22c772ec34594  6839 / 6839  (100.00%)
+	Uploading to 4d6dc9f01f0f9139c340a106943fa340  7988 / 7988  (100.00%)
+
+	File with same data already exists at 24015798cb6aa51f00a36e67fe3bee52, skipping upload
+
+	File with same data already exists at 5e1f60f444f5578725d27dd97305bcc8, skipping upload
+
+	File with same data already exists at af14a7d3fd74c72250b6f85de490caf6, skipping upload
+
+	Deploying with following values
+	===============================
+	Stack name                   : cstu-v5-dev
+	Region                       : ap-southeast-2
+	Confirm changeset            : False
+	Disable rollback             : False
+	Deployment s3 bucket         : aws-sam-cli-managed-default-samclisourcebucket-ehoup71z7bk1
+	Capabilities                 : ["CAPABILITY_IAM"]
+	Parameter overrides          : {"SecretsPath": "/cstu"}
+	Signing Profiles             : {}
+
+Initiating deployment
+=====================
+
+	Uploading to 89df9c33dc15762bffbfbd56b734e174.template  32192 / 32192  (100.00%)
+
+
+Waiting for changeset to be created..
+
+CloudFormation stack changeset
+-------------------------------------------------------------------------------------------------
+Operation                LogicalResourceId        ResourceType             Replacement            
+-------------------------------------------------------------------------------------------------
++ Add                    AdminGroup               AWS::Cognito::UserPool   N/A                    
+                                                  Group                                           
++ Add                    ChangeLogTable           AWS::DynamoDB::Table     N/A                    
++ Add                    CourseDetailTable        AWS::DynamoDB::Table     N/A                    
++ Add                    CourseMappingTable       AWS::DynamoDB::Table     N/A                    
++ Add                    CoursePrereqTable        AWS::DynamoDB::Table     N/A                    
++ Add                    CoursesTable             AWS::DynamoDB::Table     N/A                    
++ Add                    CreateAuthChallengeFun   AWS::Lambda::Function    N/A                    
+                         ction                                                                    
++ Add                    CreateAuthChallengePer   AWS::Lambda::Permissio   N/A                    
+                         mission                  n                                               
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionChangesPermission    n                                               
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionCreateCoursePermis   n                                               
+                         sion                                                                     
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionGetRulesPermission   n                                               
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionListCoursesPermiss   n                                               
+                         ion                                                                      
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionUpdateCoursePermis   n                                               
+                         sion                                                                     
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionUpdatePrereqPermis   n                                               
+                         sion                                                                     
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Permissio   N/A                    
+                         tionUpdateRulesPermiss   n                                               
+                         ion                                                                      
++ Add                    CurriculumAdminApiFunc   AWS::Lambda::Function    N/A                    
+                         tion                                                                     
++ Add                    CurriculumTable          AWS::DynamoDB::Table     N/A                    
++ Add                    DefineAuthChallengeFun   AWS::Lambda::Function    N/A                    
+                         ction                                                                    
++ Add                    DefineAuthChallengePer   AWS::Lambda::Permissio   N/A                    
+                         mission                  n                                               
++ Add                    EnsureUserFunctionEnsu   AWS::Lambda::Permissio   N/A                    
+                         reUserPermission         n                                               
++ Add                    EnsureUserFunction       AWS::Lambda::Function    N/A                    
++ Add                    FaqTable                 AWS::DynamoDB::Table     N/A                    
++ Add                    GetCurriculumApiFuncti   AWS::Lambda::Permissio   N/A                    
+                         onApiPermission          n                                               
++ Add                    GetCurriculumApiFuncti   AWS::Lambda::Function    N/A                    
+                         on                                                                       
++ Add                    GetSystemStatusFunctio   AWS::Lambda::Function    N/A                    
+                         n                                                                        
++ Add                    GraduationApiFunctionM   AWS::Lambda::Permissio   N/A                    
+                         ePermission              n                                               
++ Add                    GraduationApiFunctionM   AWS::Lambda::Permissio   N/A                    
+                         eRecordsPermission       n                                               
++ Add                    GraduationApiFunctionS   AWS::Lambda::Permissio   N/A                    
+                         tudentPermission         n                                               
++ Add                    GraduationApiFunctionS   AWS::Lambda::Permissio   N/A                    
+                         tudentRecordsPermissio   n                                               
+                         n                                                                        
++ Add                    GraduationApiFunctionS   AWS::Lambda::Permissio   N/A                    
+                         tudentsPermission        n                                               
++ Add                    GraduationApiFunction    AWS::Lambda::Function    N/A                    
++ Add                    GraduationRequirements   AWS::DynamoDB::Table     N/A                    
+                         Table                                                                    
++ Add                    GraduationRulesTable     AWS::DynamoDB::Table     N/A                    
++ Add                    HttpApiprodStage         AWS::ApiGatewayV2::Sta   N/A                    
+                                                  ge                                              
++ Add                    HttpApi                  AWS::ApiGatewayV2::Api   N/A                    
++ Add                    LambdaRole               AWS::IAM::Role           N/A                    
++ Add                    LoadTestDashboard        AWS::CloudWatch::Dashb   N/A                    
+                                                  oard                                            
++ Add                    LoginAttemptsTable       AWS::DynamoDB::Table     N/A                    
++ Add                    ProfessorGroup           AWS::Cognito::UserPool   N/A                    
+                                                  Group                                           
++ Add                    ProfileApiFunctionInst   AWS::Lambda::Permissio   N/A                    
+                         ructorsPermission        n                                               
++ Add                    ProfileApiFunctionMePe   AWS::Lambda::Permissio   N/A                    
+                         rmission                 n                                               
++ Add                    ProfileApiFunctionStud   AWS::Lambda::Permissio   N/A                    
+                         entPermission            n                                               
++ Add                    ProfileApiFunction       AWS::Lambda::Function    N/A                    
++ Add                    RegistrarApiFunctionDa   AWS::Lambda::Permissio   N/A                    
+                         ilySyncPermission        n                                               
++ Add                    RegistrarApiFunctionDa   AWS::Events::Rule        N/A                    
+                         ilySync                                                                  
++ Add                    RegistrarApiFunctionSt   AWS::Lambda::Permissio   N/A                    
+                         atusPermission           n                                               
++ Add                    RegistrarApiFunctionSy   AWS::Lambda::Permissio   N/A                    
+                         ncPermission             n                                               
++ Add                    RegistrarApiFunctionUp   AWS::Lambda::Permissio   N/A                    
+                         loadPermission           n                                               
++ Add                    RegistrarApiFunction     AWS::Lambda::Function    N/A                    
++ Add                    RegistrarSyncTable       AWS::DynamoDB::Table     N/A                    
++ Add                    StaffGroup               AWS::Cognito::UserPool   N/A                    
+                                                  Group                                           
++ Add                    StudentGroup             AWS::Cognito::UserPool   N/A                    
+                                                  Group                                           
++ Add                    StudentRecordsTable      AWS::DynamoDB::Table     N/A                    
++ Add                    StudentsTable            AWS::DynamoDB::Table     N/A                    
++ Add                    StudyPlansTable          AWS::DynamoDB::Table     N/A                    
++ Add                    SyncCurriculumDataFunc   AWS::Lambda::Function    N/A                    
+                         tion                                                                     
++ Add                    SystemMetadataTable      AWS::DynamoDB::Table     N/A                    
++ Add                    UserPoolClient           AWS::Cognito::UserPool   N/A                    
+                                                  Client                                          
++ Add                    UserPool                 AWS::Cognito::UserPool   N/A                    
++ Add                    UserProfilesTable        AWS::DynamoDB::Table     N/A                    
++ Add                    VerifyAuthResponseFunc   AWS::Lambda::Function    N/A                    
+                         tion                                                                     
++ Add                    VerifyAuthResponsePerm   AWS::Lambda::Permissio   N/A                    
+                         ission                   n                                               
+-------------------------------------------------------------------------------------------------
+
+
+Changeset created successfully. arn:aws:cloudformation:ap-southeast-2:<account-id>:changeSet/samcli-deploy1796222708/5faafbe4-8f0e-46e9-91c2-e29853615eff
+
+
+2026-12-02 21:45:22 - Waiting for stack create/update to complete
+
+CloudFormation events from stack operations (refresh every 5.0 seconds)
+-------------------------------------------------------------------------------------------------
+ResourceStatus           ResourceType             LogicalResourceId        ResourceStatusReason   
+-------------------------------------------------------------------------------------------------
+CREATE_IN_PROGRESS       AWS::CloudFormation::S   cstu-v5-dev              User Initiated         
+                         tack                                                                     
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     GraduationRequirements   -                      
+                                                  Table                                           
+CREATE_IN_PROGRESS       AWS::IAM::Role           LambdaRole               -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudentsTable            -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CourseMappingTable       -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudentRecordsTable      -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CoursePrereqTable        -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     RegistrarSyncTable       -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     UserProfilesTable        -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     SystemMetadataTable      -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     FaqTable                 -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     ChangeLogTable           -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     LoginAttemptsTable       -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CourseDetailTable        -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CurriculumTable          -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     GraduationRulesTable     -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CoursesTable             -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudyPlansTable          -                      
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     GraduationRequirements   Resource creation      
+                                                  Table                    Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudentRecordsTable      Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CurriculumTable          Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     GraduationRulesTable     Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     LoginAttemptsTable       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     SystemMetadataTable      Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     UserProfilesTable        Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudentsTable            Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CoursePrereqTable        Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CourseMappingTable       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     FaqTable                 Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     RegistrarSyncTable       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     StudyPlansTable          Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::IAM::Role           LambdaRole               Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     ChangeLogTable           Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CoursesTable             Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::DynamoDB::Table     CourseDetailTable        Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::DynamoDB::Table     GraduationRulesTable     -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     StudentRecordsTable      -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     GraduationRequirements   -                      
+                                                  Table                                           
+CREATE_COMPLETE          AWS::DynamoDB::Table     CurriculumTable          -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     LoginAttemptsTable       -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     CoursePrereqTable        -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     CourseMappingTable       -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     UserProfilesTable        -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     StudyPlansTable          -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     FaqTable                 -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     RegistrarSyncTable       -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     SystemMetadataTable      -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     CoursesTable             -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     CourseDetailTable        -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     ChangeLogTable           -                      
+CREATE_COMPLETE          AWS::IAM::Role           LambdaRole               -                      
+CREATE_COMPLETE          AWS::DynamoDB::Table     StudentsTable            -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GraduationApiFunction    -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    DefineAuthChallengeFun   -                      
+                                                  ction                                           
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CurriculumAdminApiFunc   -                      
+                                                  tion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GetCurriculumApiFuncti   -                      
+                                                  on                                              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    SyncCurriculumDataFunc   -                      
+                                                  tion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CreateAuthChallengeFun   -                      
+                                                  ction                                           
+CREATE_IN_PROGRESS       AWS::Lambda::Function    ProfileApiFunction       -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GetSystemStatusFunctio   -                      
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Function    RegistrarApiFunction     -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Function    VerifyAuthResponseFunc   -                      
+                                                  tion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GraduationApiFunction    Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CreateAuthChallengeFun   Resource creation      
+                                                  ction                    Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GetCurriculumApiFuncti   Resource creation      
+                                                  on                       Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    CurriculumAdminApiFunc   Resource creation      
+                                                  tion                     Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    SyncCurriculumDataFunc   Resource creation      
+                                                  tion                     Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    DefineAuthChallengeFun   Resource creation      
+                                                  ction                    Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    ProfileApiFunction       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    RegistrarApiFunction     Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    GetSystemStatusFunctio   Resource creation      
+                                                  n                        Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    VerifyAuthResponseFunc   Resource creation      
+                                                  tion                     Initiated              
+CREATE_COMPLETE          AWS::Lambda::Function    CreateAuthChallengeFun   -                      
+                                                  ction                                           
+CREATE_COMPLETE          AWS::Lambda::Function    DefineAuthChallengeFun   -                      
+                                                  ction                                           
+CREATE_COMPLETE          AWS::Lambda::Function    GetCurriculumApiFuncti   -                      
+                                                  on                                              
+CREATE_COMPLETE          AWS::Lambda::Function    GraduationApiFunction    -                      
+CREATE_COMPLETE          AWS::Lambda::Function    CurriculumAdminApiFunc   -                      
+                                                  tion                                            
+CREATE_COMPLETE          AWS::Lambda::Function    SyncCurriculumDataFunc   -                      
+                                                  tion                                            
+CREATE_COMPLETE          AWS::Lambda::Function    ProfileApiFunction       -                      
+CREATE_COMPLETE          AWS::Lambda::Function    RegistrarApiFunction     -                      
+CREATE_COMPLETE          AWS::Lambda::Function    GetSystemStatusFunctio   -                      
+                                                  n                                               
+CREATE_COMPLETE          AWS::Lambda::Function    VerifyAuthResponseFunc   -                      
+                                                  tion                                            
+CREATE_IN_PROGRESS       AWS::Events::Rule        RegistrarApiFunctionDa   -                      
+                                                  ilySync                                         
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   UserPool                 -                      
+CREATE_IN_PROGRESS       AWS::Events::Rule        RegistrarApiFunctionDa   Resource creation      
+                                                  ilySync                  Initiated              
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   UserPool                 Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::Cognito::UserPool   UserPool                 -                      
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   AdminGroup               -                      
+                         Group                                                                    
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   StaffGroup               -                      
+                         Group                                                                    
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   StudentGroup             -                      
+                         Group                                                                    
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   UserPoolClient           -                      
+                         Client                                                                   
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   ProfessorGroup           -                      
+                         Group                                                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Function    EnsureUserFunction       -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CreateAuthChallengePer   -                      
+                         n                        mission                                         
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   DefineAuthChallengePer   -                      
+                         n                        mission                                         
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   VerifyAuthResponsePerm   -                      
+                         n                        ission                                          
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   StudentGroup             Resource creation      
+                         Group                                             Initiated              
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   StaffGroup               Resource creation      
+                         Group                                             Initiated              
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   AdminGroup               Resource creation      
+                         Group                                             Initiated              
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   ProfessorGroup           Resource creation      
+                         Group                                             Initiated              
+CREATE_IN_PROGRESS       AWS::Cognito::UserPool   UserPoolClient           Resource creation      
+                         Client                                            Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CreateAuthChallengePer   Resource creation      
+                         n                        mission                  Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Function    EnsureUserFunction       Resource creation      
+                                                                           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   DefineAuthChallengePer   Resource creation      
+                         n                        mission                  Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   VerifyAuthResponsePerm   Resource creation      
+                         n                        ission                   Initiated              
+CREATE_COMPLETE          AWS::Cognito::UserPool   UserPoolClient           -                      
+                         Client                                                                   
+CREATE_COMPLETE          AWS::Lambda::Permissio   CreateAuthChallengePer   -                      
+                         n                        mission                                         
+CREATE_COMPLETE          AWS::Lambda::Permissio   DefineAuthChallengePer   -                      
+                         n                        mission                                         
+CREATE_COMPLETE          AWS::Lambda::Permissio   VerifyAuthResponsePerm   -                      
+                         n                        ission                                          
+CREATE_COMPLETE          AWS::Lambda::Function    EnsureUserFunction       -                      
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   HttpApi                  -                      
+CREATE_IN_PROGRESS -     AWS::Cognito::UserPool   AdminGroup               Eventual consistency   
+CONFIGURATION_COMPLETE   Group                                             check initiated        
+CREATE_IN_PROGRESS -     AWS::Cognito::UserPool   StaffGroup               Eventual consistency   
+CONFIGURATION_COMPLETE   Group                                             check initiated        
+CREATE_IN_PROGRESS -     AWS::Cognito::UserPool   ProfessorGroup           Eventual consistency   
+CONFIGURATION_COMPLETE   Group                                             check initiated        
+CREATE_IN_PROGRESS -     AWS::Cognito::UserPool   StudentGroup             Eventual consistency   
+CONFIGURATION_COMPLETE   Group                                             check initiated        
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Api   HttpApi                  Resource creation      
+                                                                           Initiated              
+CREATE_COMPLETE          AWS::ApiGatewayV2::Api   HttpApi                  -                      
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GetCurriculumApiFuncti   -                      
+                         n                        onApiPermission                                 
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionMePe   -                      
+                         n                        rmission                                        
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   HttpApiprodStage         -                      
+                         ge                                                                       
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentsPermission                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentRecordsPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionInst   -                      
+                         n                        ructorsPermission                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   EnsureUserFunctionEnsu   -                      
+                         n                        reUserPermission                                
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdateRulesPermiss                          
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdatePrereqPermis                          
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionSt   -                      
+                         n                        atusPermission                                  
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentPermission                                
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionSy   -                      
+                         n                        ncPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionCreateCoursePermis                          
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionChangesPermission                           
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionUp   -                      
+                         n                        loadPermission                                  
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionM   -                      
+                         n                        eRecordsPermission                              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionListCoursesPermiss                          
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionM   -                      
+                         n                        ePermission                                     
+CREATE_IN_PROGRESS       AWS::CloudWatch::Dashb   LoadTestDashboard        -                      
+                         oard                                                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionGetRulesPermission                          
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdateCoursePermis                          
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionStud   -                      
+                         n                        entPermission                                   
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GetCurriculumApiFuncti   Resource creation      
+                         n                        onApiPermission          Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionSt   Resource creation      
+                         n                        atusPermission           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionMePe   Resource creation      
+                         n                        rmission                 Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionUpdateRulesPermiss   Initiated              
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionListCoursesPermiss   Initiated              
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionM   Resource creation      
+                         n                        ePermission              Initiated              
+CREATE_IN_PROGRESS       AWS::ApiGatewayV2::Sta   HttpApiprodStage         Resource creation      
+                         ge                                                Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionInst   Resource creation      
+                         n                        ructorsPermission        Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionUp   Resource creation      
+                         n                        loadPermission           Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionM   Resource creation      
+                         n                        eRecordsPermission       Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionUpdateCoursePermis   Initiated              
+                                                  sion                                            
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionSy   Resource creation      
+                         n                        ncPermission             Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   ProfileApiFunctionStud   Resource creation      
+                         n                        entPermission            Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   GetCurriculumApiFuncti   -                      
+                         n                        onApiPermission                                 
+CREATE_COMPLETE          AWS::Lambda::Permissio   ProfileApiFunctionMePe   -                      
+                         n                        rmission                                        
+CREATE_COMPLETE          AWS::Lambda::Permissio   RegistrarApiFunctionSt   -                      
+                         n                        atusPermission                                  
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdateRulesPermiss                          
+                                                  ion                                             
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   EnsureUserFunctionEnsu   Resource creation      
+                         n                        reUserPermission         Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionListCoursesPermiss                          
+                                                  ion                                             
+CREATE_COMPLETE          AWS::ApiGatewayV2::Sta   HttpApiprodStage         -                      
+                         ge                                                                       
+CREATE_COMPLETE          AWS::Lambda::Permissio   ProfileApiFunctionInst   -                      
+                         n                        ructorsPermission                               
+CREATE_IN_PROGRESS       AWS::CloudWatch::Dashb   LoadTestDashboard        Resource creation      
+                         oard                                              Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   RegistrarApiFunctionUp   -                      
+                         n                        loadPermission                                  
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionGetRulesPermission   Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   GraduationApiFunctionM   -                      
+                         n                        eRecordsPermission                              
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdateCoursePermis                          
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Lambda::Permissio   RegistrarApiFunctionSy   -                      
+                         n                        ncPermission                                    
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   Resource creation      
+                         n                        tudentRecordsPermissio   Initiated              
+                                                  n                                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   GraduationApiFunctionM   -                      
+                         n                        ePermission                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   Resource creation      
+                         n                        tudentPermission         Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionChangesPermission    Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   ProfileApiFunctionStud   -                      
+                         n                        entPermission                                   
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionGetRulesPermission                          
+CREATE_COMPLETE          AWS::Lambda::Permissio   EnsureUserFunctionEnsu   -                      
+                         n                        reUserPermission                                
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionChangesPermission                           
+CREATE_COMPLETE          AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentPermission                                
+CREATE_COMPLETE          AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentRecordsPermissio                          
+                                                  n                                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionUpdatePrereqPermis   Initiated              
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionUpdatePrereqPermis                          
+                                                  sion                                            
+CREATE_COMPLETE          AWS::CloudWatch::Dashb   LoadTestDashboard        -                      
+                         oard                                                                     
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   GraduationApiFunctionS   Resource creation      
+                         n                        tudentsPermission        Initiated              
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   CurriculumAdminApiFunc   Resource creation      
+                         n                        tionCreateCoursePermis   Initiated              
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Lambda::Permissio   GraduationApiFunctionS   -                      
+                         n                        tudentsPermission                               
+CREATE_COMPLETE          AWS::Lambda::Permissio   CurriculumAdminApiFunc   -                      
+                         n                        tionCreateCoursePermis                          
+                                                  sion                                            
+CREATE_COMPLETE          AWS::Cognito::UserPool   StudentGroup             -                      
+                         Group                                                                    
+CREATE_COMPLETE          AWS::Cognito::UserPool   ProfessorGroup           -                      
+                         Group                                                                    
+CREATE_COMPLETE          AWS::Cognito::UserPool   StaffGroup               -                      
+                         Group                                                                    
+CREATE_COMPLETE          AWS::Cognito::UserPool   AdminGroup               -                      
+                         Group                                                                    
+CREATE_IN_PROGRESS -     AWS::Events::Rule        RegistrarApiFunctionDa   Eventual consistency   
+CONFIGURATION_COMPLETE                            ilySync                  check initiated        
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionDa   -                      
+                         n                        ilySyncPermission                               
+CREATE_IN_PROGRESS       AWS::Lambda::Permissio   RegistrarApiFunctionDa   Resource creation      
+                         n                        ilySyncPermission        Initiated              
+CREATE_COMPLETE          AWS::Lambda::Permissio   RegistrarApiFunctionDa   -                      
+                         n                        ilySyncPermission                               
+CREATE_COMPLETE          AWS::Events::Rule        RegistrarApiFunctionDa   -                      
+                                                  ilySync                                         
+CREATE_COMPLETE          AWS::CloudFormation::S   cstu-v5-dev              -                      
+                         tack                                                                     
+-------------------------------------------------------------------------------------------------
+
+CloudFormation outputs from deployed stack
+-------------------------------------------------------------------------------------------------
+Outputs                                                                                         
+-------------------------------------------------------------------------------------------------
+Key                 EnsureUserUrl                                                               
+Description         -                                                                           
+Value               https://04mzrgblta.execute-api.ap-                                          
+southeast-2.amazonaws.com/prod/auth/ensure-user                                                 
+
+Key                 UserPoolClientId                                                            
+Description         -                                                                           
+Value               4mop0qpr46bp5effr4d7pmjpp3                                                  
+
+Key                 ApiUrl                                                                      
+Description         ????? config ??????????? (apiBase = ApiUrl + "/api")                        
+Value               https://04mzrgblta.execute-api.ap-southeast-2.amazonaws.com/prod            
+
+Key                 UserPoolId                                                                  
+Description         -                                                                           
+Value               ap-southeast-2_pIKxlAkPp                                                    
+
+Key                 Region                                                                      
+Description         -                                                                           
+Value               ap-southeast-2                                                              
+
+Key                 TablePrefix                                                                 
+Description         ???????????????????????????????? (?????? scripts/bootstrap.sh)              
+Value               cstu-v5-dev-                                                                
+
+Key                 DashboardUrl                                                                
+Description         -                                                                           
+Value               https://ap-southeast-2.console.aws.amazon.com/cloudwatch/home?region=ap-    
+southeast-2#dashboards:name=cstu-v5-dev-performance                                             
+-------------------------------------------------------------------------------------------------
+
+
+Successfully created/updated stack - cstu-v5-dev in ap-southeast-2
+
+
+real	2m29.424s
+user	0m2.235s
+sys	0m0.163s
+Wed Dec  2 21:47:28 +07 2026

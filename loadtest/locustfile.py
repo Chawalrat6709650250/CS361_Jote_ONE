@@ -22,6 +22,9 @@ Load test 4 การกระทำที่ผู้ใช้ทำบ่อ�
   locust -f locustfile.py --host "$API_URL"                                            (เปิด http://localhost:8089)
   locust -f locustfile.py --host "$API_URL" --headless -u 50 -r 10 -t 3m --csv before   (เก็บผลเป็นไฟล์)
   locust -f locustfile.py,step_shape.py --host "$API_URL" --headless --csv step        (ไล่ 10→20→40→80 คน)
+A/B test (V6) — รัน 2 รอบติดกันในช่วงเวลาและเน็ตเดียวกัน:
+  LT_MODE=before locust -f locustfile.py,step_shape.py --host "$API_URL" --headless --csv results/ab/before
+  LT_MODE=after  locust -f locustfile.py,step_shape.py --host "$API_URL" --headless --csv results/ab/after
 """
 import itertools, os, random, re
 from locust import HttpUser, task, between, events  # import locust ก่อน (gevent monkey-patch)
@@ -31,6 +34,7 @@ REGION = os.environ.get("REGION", "ap-southeast-2")
 CLIENT_ID = os.environ.get("CLIENT_ID", "")
 PASSWORD = os.environ.get("LT_PASSWORD", "")
 LT_STUDENTS = int(os.environ.get("LT_STUDENTS", "300"))
+MODE = os.environ.get("LT_MODE", "after")  # before = จำลองแบบเดิมเพื่อทำ A/B test, after = แบบปัจจุบัน
 COGNITO = os.environ.get("COGNITO_ENDPOINT", f"https://cognito-idp.{REGION}.amazonaws.com/")
 
 STAFF = ["lt.staff1", "lt.staff2", "lt.staff3"]
@@ -104,7 +108,13 @@ class Visitor(HttpUser):
 
     @task(3)
     def search_courses(self):
-        self.client.get("/api?resource=courses&fields=summary", name="2 ค้นหารายวิชา")
+        if MODE == "before":
+            # จำลองแบบก่อน V6: ขอข้อมูลเต็ม และไม่รับ gzip (~134 KB เท่า baseline)
+            self.client.get("/api?resource=courses", headers={"Accept-Encoding": "identity"},
+                            name="2 ค้นหารายวิชา")
+        else:
+            # หลัง V6: ขอเฉพาะฟิลด์ที่หน้าค้นหาใช้ และรับ gzip (requests ส่ง Accept-Encoding: gzip ให้เอง)
+            self.client.get("/api?resource=courses&fields=summary", name="2 ค้นหารายวิชา")
 
     @task(2)
     def view_records(self):
