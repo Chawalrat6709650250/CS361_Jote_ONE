@@ -4,7 +4,7 @@ Load test 4 การกระทำที่ผู้ใช้ทำบ่อ�
   #  การกระทำ                       ประเภท  Endpoint                                                          token   สัดส่วน*
   0  เข้าสู่ระบบ (ครั้งเดียวตอนเริ่ม)    —      POST Cognito InitiateAuth (USER_PASSWORD_AUTH) บัญชี lt.*            —      1 ครั้ง/ผู้ใช้
   1  เงื่อนไขการสำเร็จการศึกษา          อ่าน    GET  /api?resource=graduation_requirements&curriculum_id=&pathway_id=  ไม่ต้อง  ~27%
-  2  ค้นหารายวิชา                     อ่าน    GET  /api?resource=courses                                         ไม่ต้อง  ~27%
+  2  ค้นหารายวิชา                     อ่าน    GET  /api?resource=courses&fields=summary                                    ไม่ต้อง  ~27%
   3  ดูผลการเรียน                     อ่าน    เจ้าหน้าที่: GET /grad/students/lt.student.NNNN/records                ต้อง    ~25%
                                              นักศึกษา:  GET /grad/me/records
   4  อัปโหลดผลการเรียน (CSV)           เขียน   POST /registrar/upload  (เฉพาะเจ้าหน้าที่)                          ต้อง    ~20%
@@ -104,7 +104,7 @@ class Visitor(HttpUser):
 
     @task(3)
     def search_courses(self):
-        self.client.get("/api?resource=courses", name="2 ค้นหารายวิชา")
+        self.client.get("/api?resource=courses&fields=summary", name="2 ค้นหารายวิชา")
 
     @task(2)
     def view_records(self):

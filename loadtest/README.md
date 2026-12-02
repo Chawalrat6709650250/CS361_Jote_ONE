@@ -27,7 +27,7 @@ Region: ap-southeast-2 (Sydney) · สร้างทั้งหมดจาก
 |---|---|---|---|---|---|
 | 0 | — | เข้าสู่ระบบ (ครั้งเดียวตอนผู้ใช้จำลองเริ่ม) | `POST https://cognito-idp.ap-southeast-2.amazonaws.com/` (`InitiateAuth`, `USER_PASSWORD_AUTH`) → เก็บ `IdToken` | — | 1 ครั้ง/ผู้ใช้ (ไม่นับในสัดส่วน) |
 | 1 | อ่าน | ดูเงื่อนไขการสำเร็จการศึกษาของแผน | `GET /prod/api?resource=graduation_requirements&curriculum_id=BSC-CS-2566&pathway_id=BSC-CS-2566-ACS` (สุ่มกับ `BSC-CNC-2568`/`BSC-CNC-2568-CNC`) | ไม่ต้อง | ~27% |
-| 2 | อ่าน | ค้นหารายวิชา | `GET /prod/api?resource=courses` | ไม่ต้อง | ~27% |
+| 2 | อ่าน | ค้นหารายวิชา | `GET /prod/api?resource=courses&fields=summary` (ตั้งแต่ V6 — ผล baseline ใน `results/before/` ยิง `?resource=courses` แบบเต็ม) | ไม่ต้อง | ~27% |
 | 3 | อ่าน | ดูผลการเรียน | เจ้าหน้าที่: `GET /prod/grad/students/lt.student.NNNN/records` (สุ่ม 1..`LT_STUDENTS`) · นักศึกษา: `GET /prod/grad/me/records` | Bearer IdToken | ~25% (เจ้าหน้าที่ ~14%, นักศึกษา ~11%) |
 | 4 | เขียน | อัปโหลดผลการเรียน (CSV 2–3 วิชา ของนักศึกษา `LTNNNN` 1 คน 1 ภาค ระหว่าง 2566/1–2569/1) | `POST /prod/registrar/upload` body `{"filename":"lt-upload.csv","csv":"student_code,term,course_code,credits,grade
 ..."}` | Bearer IdToken (Staff) | ~20% |
